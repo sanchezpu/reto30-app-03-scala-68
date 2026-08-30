@@ -48,6 +48,20 @@
     border-radius: 2px;
   }
 
+  /* Los dos formularios de reserva van sobre carbón, y el icono del selector
+     de fecha lo pinta el navegador según el color-scheme: en claro sale negro
+     y desaparece contra el fondo. */
+  input[type='date'] {
+    color-scheme: dark;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.85;
+  }
+  input[type='date']:hover::-webkit-calendar-picker-indicator {
+    opacity: 1;
+  }
+
   /* La serif del mockup, con el tracking algo cerrado a tamaños grandes */
   .display {
     font-family: var(--font-display);

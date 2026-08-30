@@ -201,7 +201,7 @@ export function FotoAmpliable({
   srcSet,
   etiqueta,
   onAbrir,
-  redondeo = '',
+  clasesBoton = '',
 }: {
   foto: string
   alt: string
@@ -212,14 +212,14 @@ export function FotoAmpliable({
   srcSet?: string
   etiqueta: string
   onAbrir: () => void
-  redondeo?: string
+  clasesBoton?: string
 }) {
   return (
     <button
       type="button"
       onClick={onAbrir}
       aria-label={etiqueta + ': ' + alt}
-      className={'group relative block w-full overflow-hidden bg-crema-200 ' + redondeo}
+      className={'group relative block w-full overflow-hidden bg-crema-200 ' + clasesBoton}
     >
       <img
         src={img(foto, ancho, alto)}

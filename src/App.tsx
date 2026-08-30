@@ -628,22 +628,29 @@ export default function App() {
           </Aparece>
 
           <Aparece retraso={80}>
-            <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-              {GALERIA.map((f, i) => (
-                <FotoAmpliable
-                  key={f}
-                  foto={f}
-                  alt={`${HOTEL.nombre} — ${i + 1}`}
-                  etiqueta={t.galeriaVisor.abrir}
-                  ancho={500}
-                  alto={380}
-                  clase={
-                    'w-full object-cover ' +
-                    (i === 0 || i === 7 ? 'aspect-[4/5] lg:aspect-[4/5]' : 'aspect-[4/3]')
-                  }
-                  onAbrir={() => setVista({ fotos: GALERIA, i, alt: HOTEL.nombre })}
-                />
-              ))}
+            {/* Mosaico que encaja exacto: cuatro columnas por cuatro filas son
+                dieciséis celdas, y las diez fotos las llenan sin huecos porque
+                la primera y la octava ocupan dos por dos. */}
+            <div className="mt-10 grid auto-rows-fr grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {GALERIA.map((f, i) => {
+                const grande = i === 0 || i === 7
+                const lado = grande ? 900 : 460
+                return (
+                  <FotoAmpliable
+                    key={f}
+                    foto={f}
+                    alt={`${HOTEL.nombre} — ${i + 1}`}
+                    etiqueta={t.galeriaVisor.abrir}
+                    ancho={lado}
+                    alto={lado}
+                    clasesBoton={
+                      'aspect-square ' + (grande ? 'col-span-2 row-span-2' : '')
+                    }
+                    clase="h-full w-full object-cover"
+                    onAbrir={() => setVista({ fotos: GALERIA, i, alt: HOTEL.nombre })}
+                  />
+                )
+              })}
             </div>
           </Aparece>
 

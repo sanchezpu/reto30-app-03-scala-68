@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* Del mockup: serif de alto contraste para los titulares y una geométrica
+     de tracking amplio para versalitas, texto e interfaz. */
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta del mockup: carbón cálido, crema y dorado. */
+  --color-carbon: #17140F;        /* fondos oscuros y texto sobre claro */
+  --color-carbon-800: #221E17;    /* superficies sobre el carbón */
+  --color-carbon-600: #352F26;    /* bordes sobre el carbón */
+  --color-crema: #F7F4ED;         /* fondo claro dominante */
+  --color-crema-200: #E9E3D6;     /* bordes y superficies sobre el crema */
+  --color-papel: #FFFFFF;
+
+  /* El dorado necesita dos tonos: el del mockup luce sobre el carbón pero
+     se queda en 2.5:1 sobre el crema, así que el texto sobre claro usa una
+     versión más profunda del mismo color. */
+  --color-oro: #B8935A;           /* sobre carbón → 6.3:1 · fondo de botón */
+  --color-oro-claro: #D8BC8A;     /* detalles sobre carbón */
+  --color-oro-texto: #7D5E2A;     /* sobre crema → 4.9:1 */
+
+  /* Texto secundario en tono sólido: las opacidades bajas no llegan al 4.5:1 */
+  --color-apagado: #5C554B;       /* sobre crema → 6.4:1 */
+  --color-apagado-claro: #B0A899; /* sobre carbón → 7.4:1 */
+}
+
+@layer base {
+  :root { color-scheme: light; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-crema);
+    color: var(--color-carbon);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-oro);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* La serif del mockup, con el tracking algo cerrado a tamaños grandes */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+
+  /* Versalita ancha: los rótulos de sección del mockup */
+  .rotulo {
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Revelado al entrar en pantalla.
+     Solo se oculta algo cuando hay JavaScript (.js-anim lo pone un script en
+     el head): sin JS la página se ve entera. Quien decide mostrar cada bloque
+     es el estado de React, nunca una clase escrita a mano sobre el DOM. */
+  .js-anim .aparece {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 850ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js-anim .aparece[data-visible] {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .js-anim .aparece,
+    .js-anim .aparece[data-visible] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Visor de imágenes */
+  .visor-fondo { animation: visor-entra 280ms cubic-bezier(0.22, 1, 0.36, 1) both }
+  .visor-figura { animation: visor-sube 420ms cubic-bezier(0.22, 1, 0.36, 1) both }
+  @keyframes visor-entra { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes visor-sube {
+    from { opacity: 0; transform: scale(0.97) translateY(8px) }
+    to { opacity: 1; transform: none }
+  }
+
+  /* El botón de WhatsApp entra cuando la página ya se ha desplazado */
+  .wa-flotante {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wa-flotante[data-visible] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .visor-fondo, .visor-figura { animation: none }
+    .wa-flotante { transition: none }
+  }
+}

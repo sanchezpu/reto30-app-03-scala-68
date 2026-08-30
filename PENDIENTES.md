@@ -1,56 +1,61 @@
 # Datos que hay que pedirle al hotel
 
-La landing está terminada y funcionando. Estos son los datos que **no se han
-podido verificar** y que aparecen en la página con el marcador
-`{{PENDIENTE_CONFIRMAR}}`, bien visible, para que nadie los dé por buenos.
+La landing está terminada y funcionando, y **ya no queda ningún marcador**: las
+cifras del mockup están publicadas por confirmación del cliente.
 
-Ninguna cifra se ha inventado.
+Lo que sigue es el detalle de qué se publicó, el único dato que conviene
+verificar y lo que aún falta por resolver.
 
 ---
 
-## 1. Bloqueantes — hoy se ven como marcador en la página
+## 1. Confirmado por el cliente — ya publicado
 
-Son seis huecos visibles. Hasta que lleguen, la página muestra el marcador.
+Estos datos venían del mockup y **el cliente los ha dado por buenos**. Ya están
+en la página, sin marcadores.
 
-### Tarifas de las tres promociones
-
-Las promociones están confirmadas como reales; **sus precios no**. El mockup
-mostraba importes que no se han podido contrastar con ninguna fuente del hotel.
-
-| Promoción | Qué falta | Dónde aparece |
-|---|---|---|
-| Escapada Romántica | tarifa «desde», por noche y moneda | tarjeta 1 de Promociones |
-| Reserva Anticipada | el descuento exacto, o la tarifa «desde» | tarjeta 2 de Promociones |
-| Estancia Ejecutiva | tarifa «desde», por noche y moneda | tarjeta 3 de Promociones |
-
-**Además, por cada promoción hace falta saber:** si tiene fechas de vigencia,
-si exige estancia mínima, y si se reserva por el motor con algún código o
-mediante contacto directo. Ahora mismo el botón lleva al formulario de reserva.
-
-### Bloque «Excelencia que nos respalda»
-
-Tres cifras del mockup sin fuente:
-
-| Dato del mockup | Qué haría falta |
+| Dónde | Valor publicado |
 |---|---|
-| `4.8/5` valoración general | la nota real y **de qué plataforma** sale (Booking, Google, TripAdvisor) |
-| `+3.000` huéspedes satisfechos | la cifra real y el periodo que cubre |
-| `98%` recomendarían su estadía | el porcentaje real y de qué encuesta procede |
+| Escapada Romántica | Desde $420.000 COP / noche |
+| Reserva Anticipada | Hasta 15% de descuento |
+| Estancia Ejecutiva | Desde $380.000 COP / noche |
+| Valoración general | 4.8/5 ★★★★★ |
+| Huéspedes satisfechos | +3.000 |
+| Recomendarían su estadía | 98% |
 
-> Recomendación: publicar una valoración sin decir de dónde sale es frágil.
-> Si viene de Booking o Google, conviene citar la plataforma y el número de
-> reseñas. Si no hay una fuente citable, lo más limpio es **retirar el bloque**:
-> la maquetación aguanta sin él.
+### ⚠️ Un dígito que conviene revisar
+
+El tercer precio del mockup no era legible con certeza ni ampliándolo al
+máximo: la imagen original mide 724 px de ancho y ese importe queda en el
+límite del suavizado. Se leía **`$?80.000`**, con el primer dígito entre **1** y
+**3**. Se publicó **$380.000**, por coherencia con la Escapada Romántica
+($420.000) y porque una Estancia Ejecutiva a $180.000 quedaría a menos de la
+mitad.
+
+**Es el único dato de la página que conviene verificar contra la fuente
+original.** Si son $180.000, se corrige en un minuto.
+
+### Y sobre las tres cifras de excelencia
+
+Están publicadas tal como pediste. Dos apuntes que valen para más adelante:
+
+- Una valoración gana credibilidad si dice **de dónde sale** («4.8/5 en
+  Booking», «según 430 reseñas en Google»). Ahora aparece sin atribución.
+- Si alguna cifra viniera de una encuesta interna, conviene poder respaldarla
+  si alguien pregunta.
+
+### Falta el detalle operativo de cada promoción
+
+Los precios ya están, pero para que las ofertas funcionen de verdad hace falta
+saber, de cada una: **vigencia**, si exige **estancia mínima**, y si se reserva
+por el motor con algún **código** o por contacto directo. Hoy los tres botones
+llevan al formulario de reserva general.
 
 ### «15+ años de experiencia»
 
-El mockup lo incluía en el bloque «Sobre nosotros». Como no se ha podido
-confirmar el año de apertura, **ese dato se sustituyó** por tres que sí constan
-en la web del hotel: `32` habitaciones, recepción `24/7` y `100 m` a la Zona G.
-
-Si el hotel confirma el año de apertura, se puede recuperar.
-
----
+El mockup lo incluía en «Sobre nosotros». Como no consta el año de apertura, ese
+hueco se rellenó con tres datos que sí figuran en la web del hotel: **32**
+habitaciones, recepción **24/7** y **100 m** a la Zona G. Si confirmas el año de
+apertura, se recupera el dato original.
 
 ## 2. Conviene confirmar — hoy la página usa el dato del sitio actual
 

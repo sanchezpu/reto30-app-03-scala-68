@@ -1,13 +1,10 @@
 // Todo el contenido de la página, en los dos idiomas.
 // Regla: ningún bloque queda mezclado. Cada string existe en es y en en.
 //
-// {{PENDIENTE_CONFIRMAR}} marca los datos que el hotel todavía no ha
-// facilitado. No se inventa ninguna cifra: se deja el hueco a la vista.
+// Las tarifas de las promociones y las cifras del bloque de excelencia las
+// confirmó el cliente y salen del mockup aprobado.
 
 export type Lang = 'es' | 'en'
-
-/** Marcador visible para lo que falta confirmar con el hotel. */
-export const PDTE = '{{PENDIENTE_CONFIRMAR}}'
 
 /** Motor de reservas real del hotel (SiteMinder).
  *  Los nombres de los parámetros salen del propio widget del sitio actual:
@@ -175,20 +172,19 @@ export const HABITACION = {
   },
 }
 
-/** Los nombres y conceptos los confirmó el cliente. Las tarifas NO están
- *  confirmadas: van con marcador hasta que el hotel las facilite. */
+/** Nombres, textos y tarifas confirmados por el cliente sobre el mockup. */
 export const PROMOCIONES = [
   {
     foto: PHOTOS.estar,
     es: {
       nombre: 'Escapada Romántica',
       texto: 'Sorprende a quien amas con detalles especiales y una experiencia única.',
-      precio: PDTE,
+      precio: 'Desde $420.000 COP / noche',
     },
     en: {
       nombre: 'Romantic Getaway',
       texto: 'Surprise someone you love with special touches and a stay to remember.',
-      precio: PDTE,
+      precio: 'From $420,000 COP / night',
     },
   },
   {
@@ -196,12 +192,12 @@ export const PROMOCIONES = [
     es: {
       nombre: 'Reserva Anticipada',
       texto: 'Reserva con tiempo y disfruta de tarifas preferenciales.',
-      precio: PDTE,
+      precio: 'Hasta 15% de descuento',
     },
     en: {
       nombre: 'Book Early',
       texto: 'Book ahead and enjoy preferential rates.',
-      precio: PDTE,
+      precio: 'Up to 15% off',
     },
   },
   {
@@ -209,12 +205,12 @@ export const PROMOCIONES = [
     es: {
       nombre: 'Estancia Ejecutiva',
       texto: 'Comodidad, conectividad y beneficios para tu viaje de negocios.',
-      precio: PDTE,
+      precio: 'Desde $380.000 COP / noche',
     },
     en: {
       nombre: 'Executive Stay',
       texto: 'Comfort, connectivity and perks for your business trip.',
-      precio: PDTE,
+      precio: 'From $380,000 COP / night',
     },
   },
 ]
@@ -313,7 +309,6 @@ export const T = {
       rotulo: 'Promociones',
       titulo: 'Ofertas para momentos inolvidables',
       cta: 'Consultar oferta',
-      desde: 'Desde',
     },
     cerca: {
       rotulo: 'Descubre Bogotá',
@@ -332,9 +327,10 @@ export const T = {
       rotulo: 'Excelencia que nos respalda',
       texto: 'Miles de viajeros confían en nuestra hospitalidad y calidad de servicio.',
       datos: [
-        { n: PDTE, l: 'Valoración general' },
-        { n: PDTE, l: 'Huéspedes satisfechos' },
-        { n: PDTE, l: 'Recomendarían su estadía' },
+        { n: '4.8/5', l: 'Valoración general', estrellas: true },
+        { n: '+3.000', l: 'Huéspedes satisfechos' },
+        { n: '98%', l: 'Recomendarían su estadía' },
+        { n: 'Servicio de excelencia', l: 'Nuestro compromiso diario', serif: true },
       ],
     },
     donde: {
@@ -449,7 +445,6 @@ export const T = {
       rotulo: 'Offers',
       titulo: 'Offers for unforgettable moments',
       cta: 'Ask about this offer',
-      desde: 'From',
     },
     cerca: {
       rotulo: 'Discover Bogotá',
@@ -468,9 +463,10 @@ export const T = {
       rotulo: 'The standard behind us',
       texto: 'Thousands of travellers trust our hospitality and service.',
       datos: [
-        { n: PDTE, l: 'Overall rating' },
-        { n: PDTE, l: 'Satisfied guests' },
-        { n: PDTE, l: 'Would recommend their stay' },
+        { n: '4.8/5', l: 'Overall rating', estrellas: true },
+        { n: '+3,000', l: 'Satisfied guests' },
+        { n: '98%', l: 'Would recommend their stay' },
+        { n: 'Service excellence', l: 'Our daily commitment', serif: true },
       ],
     },
     donde: {

@@ -3,10 +3,10 @@ import type { FormEvent, ReactNode } from 'react'
 import {
   ArrowRight, Building2, ChevronDown, Coffee, ConciergeBell,
   Dumbbell, Laptop, Mail, MapPin, Menu, Phone, Car as CarIcon, Sofa,
-  Sparkles, User, Wifi, X,
+  Sparkles, Star, User, Wifi, X,
 } from 'lucide-react'
 import {
-  BOOKING_ACTION, CERCANIAS, GALERIA, HABITACION, HERO, HOTEL, PDTE,
+  BOOKING_ACTION, CERCANIAS, GALERIA, HABITACION, HERO, HOTEL,
   PHOTOS, PROMOCIONES, T, img,
 } from './content'
 import type { Lang } from './content'
@@ -35,16 +35,6 @@ function fechaISO(desplaza = 0) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
     d.getDate(),
   ).padStart(2, '0')}`
-}
-
-/** Resalta el marcador de dato pendiente para que no pase inadvertido. */
-function Pendiente({ children }: { children: string }) {
-  if (children !== PDTE) return <>{children}</>
-  return (
-    <span className="rounded-sm bg-oro/25 px-1.5 py-0.5 font-sans text-[11px] tracking-wide text-oro-claro ring-1 ring-oro/40">
-      {PDTE}
-    </span>
-  )
 }
 
 /* -------------------------------------------------------------- reservas */
@@ -578,9 +568,7 @@ export default function App() {
                       <div className="relative flex h-full min-h-[260px] flex-col justify-end p-6">
                         <h3 className="display text-[1.4rem] text-crema">{c.nombre}</h3>
                         <p className="mt-2 text-[13px] leading-snug text-apagado-claro">{c.texto}</p>
-                        <p className="mt-4 text-[12px] text-oro">
-                          {t.promos.desde} <Pendiente>{c.precio}</Pendiente>
-                        </p>
+                        <p className="rotulo mt-4 text-oro">{c.precio}</p>
                         <a
                           href="#reservar"
                           className="rotulo group/cta mt-4 inline-flex items-center gap-2 text-oro-claro transition-colors hover:text-crema"
@@ -682,15 +670,29 @@ export default function App() {
                     {t.excelencia.texto}
                   </p>
                 </div>
-                <ul className="grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/10">
-                  {t.excelencia.datos.map((d) => (
-                    <li key={d.l} className="sm:px-8 sm:first:pl-0 sm:last:pr-0">
-                      <p className="display text-[1.7rem] text-crema">
-                        <Pendiente>{d.n}</Pendiente>
-                      </p>
-                      <p className="mt-2 text-[12px] text-apagado-claro">{d.l}</p>
-                    </li>
-                  ))}
+                <ul className="grid gap-7 sm:grid-cols-2 sm:gap-0 lg:grid-cols-4 sm:divide-x sm:divide-white/10">
+                  {t.excelencia.datos.map((d) => {
+                    const esTexto = 'serif' in d && d.serif
+                    return (
+                      <li key={d.l} className="sm:px-7 lg:first:pl-0 lg:last:pr-0">
+                        <p
+                          className={
+                            'display text-crema ' + (esTexto ? 'text-[1.35rem] leading-tight' : 'text-[1.9rem]')
+                          }
+                        >
+                          {d.n}
+                        </p>
+                        {'estrellas' in d && d.estrellas && (
+                          <p className="mt-1.5 flex gap-1" aria-hidden="true">
+                            {[0, 1, 2, 3, 4].map((i) => (
+                              <Star key={i} size={12} className="fill-oro text-oro" />
+                            ))}
+                          </p>
+                        )}
+                        <p className="mt-2 text-[12px] text-apagado-claro">{d.l}</p>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </Aparece>

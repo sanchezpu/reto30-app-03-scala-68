@@ -28,11 +28,12 @@ https://app03.reto.icebergmarketingdigital.com
 - **Fotos ampliables** en un visor con teclado, **botón de WhatsApp** con
   mensaje prellenado según idioma y **revelado suave** al hacer scroll.
 
-## Datos pendientes de confirmar
+## Datos del hotel
 
-Hay cifras del mockup que no están verificadas. En lugar de inventarlas, la
-página las muestra con el marcador `{{PENDIENTE_CONFIRMAR}}` bien visible.
-La lista completa está en **[PENDIENTES.md](PENDIENTES.md)**.
+Las tarifas de las promociones y las cifras de valoración salen del mockup y las
+confirmó el cliente. Lo que aún falta por resolver —vigencia de las ofertas,
+aforo del salón, tipos de habitación y algún dato de contacto— está en
+**[PENDIENTES.md](PENDIENTES.md)**.
 
 ## Diseño
 
